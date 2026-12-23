@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edge-gate",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "DEFAULT_UPSTREAM": "https://jsonplaceholder.typicode.com",
+    "ALLOWED_UPSTREAMS": "https://jsonplaceholder.typicode.com,https://httpbin.org,https://api.github.com",
+    "RATE_LIMIT_CAPACITY": "10",
+    "RATE_LIMIT_REFILL_PER_SEC": "1",
+    "DEFAULT_CACHE_TTL_SECONDS": "30",
+    "UPSTREAM_TIMEOUT_MS": "8000"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RATE_LIMITER",
+        "class_name": "RateLimiterDO"
+      },
+      {
+        "name": "METRICS",
+        "class_name": "MetricsDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["RateLimiterDO", "MetricsDO"]
+    }
+  ]
+}

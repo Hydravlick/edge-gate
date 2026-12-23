@@ -1,0 +1,21 @@
+{
+  "name": "edge-gate",
+  "version": "1.0.0",
+  "description": "Distributed Edge Rate Limiter & Caching Reverse Proxy built on Cloudflare Workers and SQLite Durable Objects",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "latest",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.0",
+    "wrangler": "latest"
+  }
+}
