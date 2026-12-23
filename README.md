@@ -2,6 +2,8 @@
 
 HTTP reverse proxy with per-client rate limiting, edge caching, and request metrics built on Cloudflare Workers and SQLite Durable Objects.
 
+Live demo: https://edge-gate.hydravlick.workers.dev
+
 ## How it works
 
 1. Incoming `/proxy/*` requests are checked against an HTTPS upstream allowlist (`ALLOWED_UPSTREAMS`) and a hop header (`X-EdgeGate-Hop`) to block SSRF and proxy loops.
